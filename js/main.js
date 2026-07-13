@@ -177,7 +177,7 @@ if (cakeBtn) {
       },
     });
 
-    alert("🎉 Happy Birthday Yashita ❤️");
+    alert("Happy Birthday Yashita ❤️");
   });
 }
 
