@@ -4,6 +4,8 @@
 // ==========================================
 
 // Hero Animation
+gsap.registerPlugin(ScrollTrigger);
+
 const heroTimeline = gsap.timeline({
   defaults: {
     ease: "power3.out",
