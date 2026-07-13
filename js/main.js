@@ -1,24 +1,13 @@
-// ==========================================
-// Happy Birthday Website
-// Main JavaScript
-// ==========================================
-
-// Loader
 window.addEventListener("load", () => {
   const loader = document.getElementById("loader");
 
   setTimeout(() => {
     loader.style.opacity = "0";
-
     setTimeout(() => {
       loader.style.display = "none";
     }, 800);
   }, 2000);
 });
-
-// ==========================================
-// Floating Balloons
-// ==========================================
 
 const balloonContainer = document.getElementById("balloons");
 
@@ -34,19 +23,12 @@ const colors = [
 
 function createBalloon() {
   const balloon = document.createElement("div");
-
   balloon.classList.add("balloon");
-
   balloon.style.left = Math.random() * 100 + "%";
-
   balloon.style.background = colors[Math.floor(Math.random() * colors.length)];
-
   balloon.style.animationDuration = 6 + Math.random() * 6 + "s";
-
   balloon.style.opacity = Math.random() * 0.6 + 0.3;
-
   balloonContainer.appendChild(balloon);
-
   setTimeout(() => {
     balloon.remove();
   }, 12000);
@@ -54,23 +36,14 @@ function createBalloon() {
 
 setInterval(createBalloon, 500);
 
-// ==========================================
-// Floating Particles
-// ==========================================
-
 const particleContainer = document.getElementById("particles");
 
 function createParticle() {
   const particle = document.createElement("span");
-
   particle.classList.add("particle");
-
   particle.style.left = Math.random() * 100 + "%";
-
   particle.style.width = particle.style.height = 2 + Math.random() * 5 + "px";
-
   particle.style.animationDuration = 5 + Math.random() * 5 + "s";
-
   particleContainer.appendChild(particle);
 
   setTimeout(() => {
@@ -80,16 +53,10 @@ function createParticle() {
 
 setInterval(createParticle, 150);
 
-// ==========================================
-// Smooth Scroll
-// ==========================================
-
 document.querySelectorAll("a[href^='#']").forEach((link) => {
   link.addEventListener("click", (e) => {
     e.preventDefault();
-
     const target = document.querySelector(link.getAttribute("href"));
-
     if (target) {
       target.scrollIntoView({
         behavior: "smooth",
@@ -98,10 +65,6 @@ document.querySelectorAll("a[href^='#']").forEach((link) => {
   });
 });
 
-// ==========================================
-// Surprise Button
-// ==========================================
-
 const startBtn = document.getElementById("startBtn");
 
 startBtn.addEventListener("click", () => {
@@ -109,10 +72,6 @@ startBtn.addEventListener("click", () => {
     behavior: "smooth",
   });
 });
-
-// ==========================================
-// Reveal Animation
-// ==========================================
 
 const observer = new IntersectionObserver(
   (entries) => {
@@ -133,25 +92,16 @@ document.querySelectorAll("section").forEach((section) => {
   observer.observe(section);
 });
 
-// ==========================================
-// Gift Box
-// ==========================================
 
 const giftBox = document.getElementById("giftBox");
-
 const giftMessage = document.getElementById("giftMessage");
-
 if (giftBox) {
   giftBox.addEventListener("click", () => {
     giftBox.style.transform = "scale(1.2) rotate(10deg)";
-
     giftMessage.style.display = "block";
-
     confetti({
       particleCount: 250,
-
       spread: 120,
-
       origin: {
         y: 0.6,
       },
@@ -159,19 +109,12 @@ if (giftBox) {
   });
 }
 
-// ==========================================
-// Cake
-// ==========================================
-
 const cakeBtn = document.getElementById("cakeBtn");
-
 if (cakeBtn) {
   cakeBtn.addEventListener("click", () => {
     confetti({
       particleCount: 500,
-
       spread: 180,
-
       origin: {
         y: 0.7,
       },
@@ -181,28 +124,18 @@ if (cakeBtn) {
   });
 }
 
-// ==========================================
-// Typing Effect
-// ==========================================
-
 const typing = document.getElementById("typingText");
-
 if (typing) {
   const text = typing.innerText;
-
   typing.innerHTML = "";
-
   let i = 0;
 
   function typeWriter() {
     if (i < text.length) {
       typing.innerHTML += text.charAt(i);
-
       i++;
-
       setTimeout(typeWriter, 25);
     }
   }
-
   setTimeout(typeWriter, 1200);
 }

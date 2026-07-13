@@ -1,25 +1,14 @@
-// =============================================
-// Birthday Website
-// Music Controller
-// =============================================
-
 const music = document.getElementById("bgMusic");
 const musicBtn = document.getElementById("musicBtn");
 
 let isPlaying = false;
-
-// =============================================
-// Play Music
-// =============================================
 
 function playMusic() {
   music
     .play()
     .then(() => {
       isPlaying = true;
-
       musicBtn.innerHTML = "⏸️";
-
       musicBtn.classList.add("playing");
     })
     .catch(() => {
@@ -27,23 +16,12 @@ function playMusic() {
     });
 }
 
-// =============================================
-// Pause Music
-// =============================================
-
 function pauseMusic() {
   music.pause();
-
   isPlaying = false;
-
   musicBtn.innerHTML = "🎵";
-
   musicBtn.classList.remove("playing");
 }
-
-// =============================================
-// Toggle
-// =============================================
 
 musicBtn.addEventListener("click", () => {
   if (isPlaying) {
@@ -52,11 +30,6 @@ musicBtn.addEventListener("click", () => {
     playMusic();
   }
 });
-
-// =============================================
-// Auto Start
-// (Browsers require user interaction)
-// =============================================
 
 document.addEventListener(
   "click",
@@ -70,15 +43,7 @@ document.addEventListener(
   },
 );
 
-// =============================================
-// Volume
-// =============================================
-
 music.volume = 0.45;
-
-// =============================================
-// Keyboard Shortcut (M)
-// =============================================
 
 document.addEventListener("keydown", (e) => {
   if (e.key.toLowerCase() === "m") {
@@ -90,19 +55,10 @@ document.addEventListener("keydown", (e) => {
   }
 });
 
-// =============================================
-// End Event
-// =============================================
-
 music.addEventListener("ended", () => {
   music.currentTime = 0;
-
   playMusic();
 });
-
-// =============================================
-// Page Visibility
-// =============================================
 
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) {
@@ -111,10 +67,6 @@ document.addEventListener("visibilitychange", () => {
     music.volume = 0.45;
   }
 });
-
-// =============================================
-// Button Hover Effect
-// =============================================
 
 musicBtn.addEventListener("mouseenter", () => {
   musicBtn.style.transform = "scale(1.15)";
